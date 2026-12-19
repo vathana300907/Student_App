@@ -1,9 +1,5 @@
 plugins {
     id("com.android.application")
-<<<<<<< HEAD
-=======
-    id("kotlin-android")
->>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -14,17 +10,8 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-<<<<<<< HEAD
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-=======
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
->>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
     }
 
     defaultConfig {
@@ -34,13 +21,10 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-<<<<<<< HEAD
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
         // flag during build.
-=======
->>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
@@ -54,15 +38,12 @@ android {
     }
 }
 
-<<<<<<< HEAD
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
-=======
->>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
 flutter {
     source = "../.."
 }

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # This file configures the analyzer, which statically analyzes Dart code to
 # check for errors, warnings, and lints.
 #
@@ -37,6 +36,3 @@ linter:
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
-=======
-include: package:flutter_lints/flutter.yaml
->>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
