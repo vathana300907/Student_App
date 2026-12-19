@@ -1,6 +1,7 @@
 # student_app
 
 A new Flutter project.
+<<<<<<< HEAD
 
 ## Getting Started
 
@@ -15,3 +16,5 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d

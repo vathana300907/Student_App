@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import '../models/student.dart';
 import '../services/api_service.dart';
+<<<<<<< HEAD
 import 'features/edit/edit_student_screen.dart';
 import 'features/delete/delete_student_dialog.dart';
+=======
+import 'edit_student_screen.dart';
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
 
 class StudentDetailScreen extends StatelessWidget {
   final Student student;
 
+<<<<<<< HEAD
   const StudentDetailScreen({super.key, required this.student});
 
   ImageProvider? _getStudentImage(String studentCode) {
@@ -28,10 +33,22 @@ class StudentDetailScreen extends StatelessWidget {
     showDialog(
       context: pageContext,
       builder: (dialogContext) => AlertDialog(
+=======
+  const StudentDetailScreen({Key? key, required this.student}) : super(key: key);
+
+  void _confirmDelete(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+<<<<<<< HEAD
+=======
+            // Trash icon
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
             Container(
               width: 80,
               height: 80,
@@ -39,8 +56,12 @@ class StudentDetailScreen extends StatelessWidget {
                 color: Colors.blue[50],
                 shape: BoxShape.circle,
               ),
+<<<<<<< HEAD
               child: const Icon(Icons.delete_outline,
                   size: 44, color: Color(0xFF1456F0)),
+=======
+              child: const Icon(Icons.delete_outline, size: 44, color: Color(0xFF3F51B5)),
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
             ),
             const SizedBox(height: 16),
             const Text(
@@ -67,7 +88,11 @@ class StudentDetailScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: OutlinedButton(
+<<<<<<< HEAD
                     onPressed: () => Navigator.pop(dialogContext),
+=======
+                    onPressed: () => Navigator.pop(context),
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
@@ -82,18 +107,30 @@ class StudentDetailScreen extends StatelessWidget {
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () async {
+<<<<<<< HEAD
                       Navigator.pop(dialogContext); // បិទ dialog
                       try {
                         await ApiService.deleteStudent(student.id!);
                         if (!pageContext.mounted) return;
                         Navigator.pop(pageContext, true); // ត្រឡប់ទៅ list
                         ScaffoldMessenger.of(pageContext).showSnackBar(
+=======
+                      Navigator.pop(context);
+                      try {
+                        await ApiService.deleteStudent(student.id!);
+                        Navigator.pop(context, true);
+                        ScaffoldMessenger.of(context).showSnackBar(
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
                           const SnackBar(
                               content: Text('Student deleted successfully')),
                         );
                       } catch (e) {
+<<<<<<< HEAD
                         if (!pageContext.mounted) return;
                         ScaffoldMessenger.of(pageContext).showSnackBar(
+=======
+                        ScaffoldMessenger.of(context).showSnackBar(
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
                           SnackBar(content: Text('Error: ${e.toString()}')),
                         );
                       }
@@ -110,13 +147,18 @@ class StudentDetailScreen extends StatelessWidget {
                   ),
                 ),
               ],
+<<<<<<< HEAD
             ),
+=======
+            )
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
           ],
         ),
       ),
     );
   }
 
+<<<<<<< HEAD
   Widget _placeholderAvatar() {
     return Container(
       width: 110,
@@ -132,6 +174,13 @@ class StudentDetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFF1456F0),
+=======
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF3F51B5),
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
@@ -151,6 +200,7 @@ class StudentDetailScreen extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
+<<<<<<< HEAD
             // Avatar (បើគ្មានរូបក្នុង assets បង្ហាញ icon ជំនួស)
             ClipOval(
               child: image != null
@@ -162,6 +212,13 @@ class StudentDetailScreen extends StatelessWidget {
                       errorBuilder: (_, __, ___) => _placeholderAvatar(),
                     )
                   : _placeholderAvatar(),
+=======
+            // Avatar
+            const CircleAvatar(
+              radius: 55,
+              backgroundColor: Colors.grey,
+              child: Icon(Icons.person, size: 60, color: Colors.white),
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
             ),
             const SizedBox(height: 24),
             // Info rows
@@ -185,12 +242,19 @@ class StudentDetailScreen extends StatelessWidget {
                           builder: (_) => EditStudentScreen(student: student),
                         ),
                       );
+<<<<<<< HEAD
                       if (result == true && context.mounted) {
                         Navigator.pop(context, true);
                       }
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF1456F0),
+=======
+                      if (result == true) Navigator.pop(context, true);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF3F51B5),
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -253,7 +317,11 @@ class StudentDetailScreen extends StatelessWidget {
           ),
           Expanded(
             child: Text(
+<<<<<<< HEAD
               value.isEmpty ? '-' : value,
+=======
+              value,
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
               style: const TextStyle(color: Colors.black54),
             ),
           ),
@@ -262,5 +330,8 @@ class StudentDetailScreen extends StatelessWidget {
     );
   }
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 3d2c5210f607fba5bed4912b61a5befef1e3881d
